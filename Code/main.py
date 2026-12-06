@@ -1,4 +1,5 @@
 import pygame 
+from random import randint
 from os.path import join 
 
 pygame.init()
@@ -17,9 +18,9 @@ y = 50
 player_surf = pygame.image.load(join('image', 'ship.png')).convert_alpha()
 player_surf = pygame.transform.smoothscale(player_surf, (100,100))
 
-star_surf = pygame.image.load(join('image', 'star.png')).conver_alpha()
+star_surf = pygame.image.load(join('image', 'star.png')).convert_alpha()
 star_surf = pygame.transform.smoothscale(star_surf, (150,150))
-
+star_positions = [(randint(0, WIND_WIDTH),randint (0, WIND_HEIGHT) ) for i in range(20)] 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -30,12 +31,12 @@ while running:
     # draw a block
     x += 1 
     y += 1 
+    for pos in star_positions:
+            display_surface.blit(star_surf, pos)
     display_surface.blit(player_surf,(x, y))
-    display_surface.blit(star_surf, (x + 100, y + 100))
     pygame.display.update()
-
-    
 pygame.quit()
+
 
 
 
